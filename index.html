@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>🎀 Birthday Countdown · for My Princess</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: #0b0710;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Space Grotesk', sans-serif;
+      padding: 12px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Background glow */
+    .bg-glow {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      background: radial-gradient(circle at 20% 30%, #ff3b7c20 0%, #9f4bff10 70%, #0b0710 100%);
+      pointer-events: none;
+    }
+    .bg-glow::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: radial-gradient(circle at 80% 70%, #ff6b9d30, transparent 60%),
+                  radial-gradient(circle at 40% 80%, #c084fc20, transparent 50%);
+      animation: pulseGlow 6s ease-in-out infinite alternate;
+    }
+    @keyframes pulseGlow {
+      0% { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+
+    /* Floating particles */
+    .particles {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 120, 180, 0.25);
+      box-shadow: 0 0 20px #ff4d7a;
+      animation: floatParticle 20s infinite alternate ease-in-out;
+    }
+    @keyframes floatParticle {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.2; }
+      100% { transform: translate(40px, -60px) scale(1.6); opacity: 0.6; }
+    }
+
+    /* Main card - Page 1 */
+    .card {
+      position: relative;
+      z-index: 20;
+      max-width: 520px;
+      width: 100%;
+      background: rgba(18, 8, 28, 0.6);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 48px 48px 40px 40px;
+      border: 1px solid rgba(255, 120, 200, 0.25);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8), 0 0 0 1px #ff3b7c40, 0 0 40px #ff3b7c30;
+      padding: 24px 18px 28px;
+      text-align: center;
+      transition: 0.5s ease;
+    }
+
+    /* Page 2 - Surprise Popup with Background Image */
+    .surprise-popup {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      z-index: 999;
+      justify-content: center;
+      align-items: center;
+      animation: fadeInPop 0.8s ease;
+      background-image: url('birthday.jpeg');
+      background-size: cover;
+      background-position: center;
+      background-blend-mode: overlay;
+    }
+    .surprise-popup::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 0;
+    }
+
+    .surprise-content {
+      position: relative;
+      z-index: 10;
+      background: rgba(18, 8, 28, 0.85);
+      backdrop-filter: blur(20px);
+      padding: 35px 25px 30px;
+      border-radius: 80px 30px 80px 30px;
+      border: 2px solid #ff6b9d;
+      box-shadow: 0 0 80px #ff3b7a80, 0 0 150px #ff1a5e60;
+      text-align: center;
+      max-width: 420px;
+      width: 92%;
+      animation: popBounce 0.9s ease;
+      position: relative;
+      overflow: hidden;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .surprise-content::-webkit-scrollbar {
+      width: 3px;
+    }
+    .surprise-content::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+    }
+    .surprise-content::-webkit-scrollbar-thumb {
+      background: #ff6b9d;
+      border-radius: 10px;
+    }
+
+    .surprise-content::before {
+      content: '❤️❤️❤️';
+      position: absolute;
+      top: -30px;
+      left: -30px;
+      font-size: 8rem;
+      opacity: 0.08;
+      transform: rotate(-15deg);
+      animation: floatBgHearts 8s infinite alternate;
+    }
+    .surprise-content::after {
+      content: '💕💕💕';
+      position: absolute;
+      bottom: -30px;
+      right: -30px;
+      font-size: 7rem;
+      opacity: 0.08;
+      transform: rotate(15deg);
+      animation: floatBgHearts 10s infinite alternate-reverse;
+    }
+    @keyframes floatBgHearts {
+      0% { transform: rotate(-15deg) scale(1); }
+      100% { transform: rotate(15deg) scale(1.3); }
+    }
+
+    @keyframes popBounce {
+      0% { transform: scale(0.3) rotate(-5deg); opacity: 0; }
+      60% { transform: scale(1.05) rotate(1deg); }
+      100% { transform: scale(1) rotate(0); opacity: 1; }
+    }
+    @keyframes fadeInPop {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    .surprise-content .big-heart {
+      font-size: 4.5rem;
+      display: inline-block;
+      animation: heartbeat 0.9s infinite;
+      margin: 4px 0;
+      filter: drop-shadow(0 0 40px #ff3b6f);
+    }
+    @keyframes heartbeat {
+      0% { transform: scale(1); }
+      15% { transform: scale(1.5); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.4); }
+      60% { transform: scale(1); }
+      100% { transform: scale(1); }
+    }
+
+    .surprise-content h2 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffb3d1, #ff6b9d, #ffb3d1);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 3s infinite;
+      letter-spacing: 2px;
+      margin: 4px 0;
+    }
+    @keyframes shimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .surprise-content .sub {
+      color: #f0c0d8;
+      font-size: 1.3rem;
+      font-weight: 400;
+      letter-spacing: 3px;
+      margin: 2px 0 8px;
+    }
+
+    .heart-rain-container {
+      position: relative;
+      height: 45px;
+      margin: 4px 0;
+      overflow: hidden;
+    }
+    .heart-rain {
+      font-size: 2rem;
+      display: inline-block;
+      animation: rainHearts 2s infinite;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    @keyframes rainHearts {
+      0% { transform: translateX(-50%) translateY(-20px) scale(0.5); opacity: 0; }
+      50% { transform: translateX(-50%) translateY(10px) scale(1.3); opacity: 1; }
+      100% { transform: translateX(-50%) translateY(-20px) scale(0.5); opacity: 0; }
+    }
+
+    /* Heart-shaped message box */
+    .heart-message-box {
+      position: relative;
+      background: linear-gradient(145deg, rgba(255, 50, 100, 0.12), rgba(255, 100, 150, 0.05));
+      border: 2px solid rgba(255, 107, 157, 0.35);
+      border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+      padding: 22px 18px 20px;
+      margin: 10px 0 6px;
+      box-shadow: 0 0 50px rgba(255, 50, 100, 0.1), inset 0 0 40px rgba(255, 50, 100, 0.05);
+      animation: heartBoxPulse 3s infinite alternate;
+      position: relative;
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    @keyframes heartBoxPulse {
+      0% { box-shadow: 0 0 20px rgba(255, 50, 100, 0.1), inset 0 0 20px rgba(255, 50, 100, 0.05); }
+      100% { box-shadow: 0 0 60px rgba(255, 50, 100, 0.25), inset 0 0 50px rgba(255, 50, 100, 0.1); }
+    }
+
+    .heart-message-box .heart-corner {
+      position: absolute;
+      font-size: 1.6rem;
+      animation: heartbeat 1.5s infinite;
+      filter: drop-shadow(0 0 20px #ff3b6f);
+    }
+    .heart-message-box .heart-corner.tl { top: -10px; left: 15px; }
+    .heart-message-box .heart-corner.tr { top: -10px; right: 15px; }
+    .heart-message-box .heart-corner.bl { bottom: -10px; left: 15px; animation-delay: 0.5s; }
+    .heart-message-box .heart-corner.br { bottom: -10px; right: 15px; animation-delay: 0.5s; }
+
+    .heart-message-box .message-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .heart-message-box .msg-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #ff8aae;
+      text-shadow: 0 0 30px rgba(255, 50, 100, 0.3);
+      margin-bottom: 6px;
+      letter-spacing: 1px;
+    }
+
+    .heart-message-box .msg-text {
+      color: #dbb6c8;
+      font-size: 0.9rem;
+      line-height: 1.7;
+      letter-spacing: 0.5px;
+      font-weight: 400;
+    }
+
+    .heart-message-box .msg-text .highlight {
+      color: #ff8aae;
+      font-weight: 600;
+      text-shadow: 0 0 20px rgba(255, 50, 100, 0.2);
+    }
+
+    .heart-message-box .msg-text .heart-inline {
+      color: #ff3b6f;
+      display: inline-block;
+      animation: heartbeat 1.2s infinite;
+    }
+
+    .heart-message-box .promise-text {
+      display: inline-block;
+      color: #ffb3d0;
+      font-weight: 700;
+      background: rgba(255, 50, 100, 0.15);
+      padding: 4px 16px;
+      border-radius: 40px;
+      border: 1px solid rgba(255, 107, 157, 0.3);
+      animation: promiseGlow 2s infinite alternate;
+      font-size: 0.95rem;
+      margin-top: 4px;
+      letter-spacing: 1px;
+    }
+    @keyframes promiseGlow {
+      0% { box-shadow: 0 0 10px rgba(255, 50, 100, 0.1); }
+      100% { box-shadow: 0 0 30px rgba(255, 50, 100, 0.3); }
+    }
+
+    .close-popup {
+      margin-top: 14px;
+      padding: 10px 30px;
+      background: #ff3b7a;
+      border: none;
+      border-radius: 60px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      cursor: pointer;
+      box-shadow: 0 0 30px #ff3b7a;
+      transition: 0.2s;
+      font-family: 'Space Grotesk', sans-serif;
+      position: relative;
+      z-index: 10;
+    }
+    .close-popup:active { transform: scale(0.92); }
+
+    /* Calendar */
+    .calendar-wrap {
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(6px);
+      border-radius: 40px;
+      padding: 18px 12px 16px;
+      margin-bottom: 16px;
+      border: 1px solid #ff6b9d60;
+      box-shadow: inset 0 0 40px #ff3b7c20, 0 8px 30px rgba(0,0,0,0.6);
+    }
+
+    .calendar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #ffb3d0;
+      font-weight: 600;
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      padding: 0 6px 14px 6px;
+      border-bottom: 1px solid #ff6b9d30;
+      margin-bottom: 12px;
+    }
+    .calendar-header .month-year {
+      background: #ff3b7a20;
+      padding: 4px 20px;
+      border-radius: 60px;
+      border: 1px solid #ff6b9d50;
+      color: #ffb3d0;
+      text-shadow: 0 0 20px #ff3b7a;
+    }
+    .calendar-header .today-badge {
+      background: #ff3b7a30;
+      padding: 4px 14px;
+      border-radius: 60px;
+      font-size: 0.8rem;
+      border: 1px solid #ff6b9d;
+      color: #ffb3d0;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+
+    .cal-day-name {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #bb8ba3;
+      letter-spacing: 1px;
+      padding: 4px 0;
+      text-transform: uppercase;
+    }
+
+    .cal-day {
+      font-size: 1.2rem;
+      font-weight: 500;
+      padding: 6px 0;
+      border-radius: 40px;
+      background: rgba(255, 70, 130, 0.05);
+      color: #dbb6c8;
+      transition: 0.15s;
+      border: 1px solid transparent;
+      aspect-ratio: 1/1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .cal-day.other-month {
+      color: #6a4a5a;
+      opacity: 0.4;
+    }
+
+    .cal-day.heart-date {
+      background: transparent;
+      border-color: transparent;
+      color: #ff3b7a;
+      font-weight: 700;
+      font-size: 1.6rem;
+      text-shadow: 0 0 30px #ff3b7a, 0 0 60px #ff1a5e;
+      animation: heartPulse 1.2s infinite;
+    }
+    .cal-day.heart-date::before {
+      content: '❤️';
+      position: absolute;
+      font-size: 2.8rem;
+      opacity: 0.3;
+      animation: heartGlow 2s infinite alternate;
+    }
+    .cal-day.heart-date .date-number {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 50, 100, 0.2);
+      padding: 2px 10px;
+      border-radius: 60px;
+      backdrop-filter: blur(4px);
+      border: 1px solid #ff6b9d;
+      box-shadow: 0 0 30px #ff3b7a60;
+    }
+
+    .cal-day.today-date {
+      border-color: #ff6b9d;
+      background: #ff3b7a20;
+      box-shadow: 0 0 30px #ff3b7a40;
+    }
+
+    @keyframes heartPulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+    @keyframes heartGlow {
+      0% { opacity: 0.2; transform: scale(0.9); }
+      100% { opacity: 0.6; transform: scale(1.3); }
+    }
+
+    .cal-day.weekend {
+      color: #ff8aae;
+    }
+
+    /* Countdown */
+    .countdown-section {
+      margin: 8px 0 10px;
+      padding: 14px 6px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 80px;
+      border: 1px solid #ff6b9d40;
+      transition: 0.3s;
+    }
+
+    .timer {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .time-block {
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(6px);
+      border-radius: 40px;
+      padding: 6px 14px;
+      min-width: 64px;
+      border: 1px solid #ff7caa60;
+      box-shadow: 0 0 20px #ff3b7a30;
+    }
+    .time-block span {
+      display: block;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #ffd6e6;
+      text-shadow: 0 0 30px #ff4d7a, 0 0 70px #ff1a5e;
+      letter-spacing: 2px;
+      line-height: 1.1;
+    }
+    .time-label {
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: #bb8ba3;
+      margin-top: 2px;
+    }
+    .colon {
+      font-size: 2.4rem;
+      font-weight: 300;
+      color: #ff8bb0;
+      padding: 0 2px;
+      opacity: 0.7;
+    }
+
+    #lastTenBadge {
+      display: none;
+      margin-top: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #ffb0d0;
+      background: #ff3b7a30;
+      padding: 6px 18px;
+      border-radius: 60px;
+      border: 1px solid #ff3b7a;
+      animation: blinkBadge 0.6s infinite alternate;
+      backdrop-filter: blur(4px);
+      letter-spacing: 2px;
+    }
+    @keyframes blinkBadge {
+      0% { opacity: 0.4; box-shadow: 0 0 10px #ff3b7a; }
+      100% { opacity: 1; box-shadow: 0 0 30px #ff3b7a, 0 0 60px #ff1a5e; }
+    }
+
+    #audioCountDisplay {
+      display: none;
+      margin-top: 8px;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #ff6b9d;
+      text-shadow: 0 0 40px #ff3b7a, 0 0 80px #ff1a5e;
+      animation: countPulse 0.5s infinite alternate;
+    }
+    @keyframes countPulse {
+      0% { transform: scale(1); opacity: 0.7; }
+      100% { transform: scale(1.2); opacity: 1; }
+    }
+
+    .footer-note {
+      margin-top: 16px;
+      font-size: 0.65rem;
+      color: #6a4a5a;
+      letter-spacing: 2px;
+      border-top: 1px solid #ff6b9d20;
+      padding-top: 14px;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 480px) {
+      .card { padding: 16px 10px 20px; }
+      .time-block span { font-size: 2.2rem; }
+      .time-block { min-width: 52px; padding: 4px 10px; }
+      .colon { font-size: 1.8rem; }
+      .calendar-grid { gap: 4px; }
+      .cal-day { font-size: 1rem; padding: 4px 0; }
+      .calendar-header { font-size: 1rem; flex-wrap: wrap; gap: 6px; }
+      
+      .surprise-content { padding: 25px 16px 20px; max-width: 95%; }
+      .surprise-content h2 { font-size: 1.8rem; }
+      .surprise-content .sub { font-size: 1.1rem; }
+      .surprise-content .big-heart { font-size: 3.5rem; }
+      
+      .heart-message-box { 
+        padding: 18px 12px 16px; 
+        border-radius: 45% 45% 45% 45% / 35% 35% 65% 65%;
+        min-height: 160px;
+      }
+      .heart-message-box .msg-title { font-size: 1.1rem; }
+      .heart-message-box .msg-text { font-size: 0.78rem; line-height: 1.6; }
+      .heart-message-box .heart-corner { font-size: 1.2rem; }
+      .heart-message-box .promise-text { font-size: 0.8rem; padding: 3px 12px; }
+      
+      .heart-rain-container { height: 35px; }
+      .heart-rain { font-size: 1.5rem; }
+      #audioCountDisplay { font-size: 2rem; }
+      .close-popup { font-size: 1rem; padding: 8px 24px; }
+    }
+
+    @media (max-width: 380px) {
+      .timer { gap: 4px; }
+      .time-block { min-width: 44px; padding: 2px 6px; }
+      .time-block span { font-size: 1.8rem; }
+      .colon { font-size: 1.4rem; }
+      .cal-day { font-size: 0.8rem; }
+      .heart-message-box .msg-text { font-size: 0.7rem; }
+      .heart-message-box { padding: 14px 10px 12px; min-height: 140px; }
+    }
+
+    @media (max-height: 700px) {
+      .surprise-content { padding: 18px 14px 16px; }
+      .surprise-content .big-heart { font-size: 3rem; margin: 2px 0; }
+      .surprise-content h2 { font-size: 1.6rem; margin: 2px 0; }
+      .surprise-content .sub { font-size: 1rem; margin: 0; }
+      .heart-rain-container { height: 28px; }
+      .heart-rain { font-size: 1.2rem; }
+      .heart-message-box { padding: 14px 10px 12px; min-height: 120px; }
+      .heart-message-box .msg-text { font-size: 0.7rem; line-height: 1.5; }
+      .heart-message-box .msg-title { font-size: 0.95rem; }
+      .heart-message-box .heart-corner { font-size: 1rem; }
+      .close-popup { font-size: 0.9rem; padding: 6px 20px; margin-top: 8px; }
+      .heart-message-box .promise-text { font-size: 0.7rem; padding: 2px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <div class="particles" id="particles"></div>
+
+  <!-- Surprise Popup - Page 2 with Background Image -->
+  <div class="surprise-popup" id="surprisePopup">
+    <div class="surprise-content">
+      <div class="big-heart">❤️</div>
+      <h2>Happy Birthday</h2>
+      <div class="sub">✨ Mine Angele ✨</div>
+      <div class="heart-rain-container">
+        <span class="heart-rain">💕 💖 💗 💓 💘</span>
+      </div>
+      
+      <div class="heart-message-box">
+        <span class="heart-corner tl">💕</span>
+        <span class="heart-corner tr">💕</span>
+        <span class="heart-corner bl">💕</span>
+        <span class="heart-corner br">💕</span>
+        
+        <div class="message-content">
+          <div class="msg-title">❤️ you are my everything. Love You So Much Princess ❤️</div>
+          
+          <div class="msg-text">
+            මට මේ පාර ලොකු දෙයක් කරගන්න බැරි උනා මැනික.<br>
+            මම ගොඩක් දේවල් plan කරල තිබ්බ ඒ උනාට රට යන වැඩත් එක්ක මට ඒක කරගන්න බැරි උනා.<br><br>
+            <span class="heart-inline">❤️</span> <span class="highlight">ඒකට මට සමාවෙන්න</span> <span class="heart-inline">❤️</span><br><br>
+            ඔයාගෙ ඊලග Birthday ඔයත් එක්කම මීට වඩා ගොඩක් හොදට
+          </div>
+          
+          <div class="promise-text">✨ celibrate කරන්න Promiss වෙනව ✨</div>
+        </div>
+      </div>
+      
+      <button class="close-popup" id="closePopup">💕 close</button>
+      
+      <audio id="birthdaySong" loop preload="auto">
+        <source src="birthday.mp3" type="audio/mpeg">
+      </audio>
+      <audio id="countdownAudio" preload="auto">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+      </audio>
+    </div>
+  </div>
+
+  <!-- Main Card - Page 1 -->
+  <div class="card">
+    <div class="calendar-wrap">
+      <div class="calendar-header">
+        <span class="month-year" id="monthYearLabel">JUNE 2026</span>
+        <span class="today-badge" id="todayBadge">🎯 TODAY</span>
+      </div>
+      <div class="calendar-grid" id="calendarGrid"></div>
+    </div>
+
+    <div class="countdown-section" id="countdownSection">
+      <div class="timer" id="timerContainer">
+        <div class="time-block">
+          <span id="hours">00</span>
+          <span class="time-label">hours</span>
+        </div>
+        <div class="colon">:</div>
+        <div class="time-block">
+          <span id="minutes">00</span>
+          <span class="time-label">mins</span>
+        </div>
+        <div class="colon">:</div>
+        <div class="time-block">
+          <span id="seconds">00</span>
+          <span class="time-label">secs</span>
+        </div>
+      </div>
+      <div id="lastTenBadge">⚡ LAST 10 SECONDS ⚡</div>
+      <div id="audioCountDisplay">10</div>
+    </div>
+
+    <div class="footer-note">
+      <span>❤️</span> for my angel <span>❤️</span>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      "use strict";
+
+      (function createParticles() {
+        const container = document.getElementById('particles');
+        if (!container) return;
+        for (let i = 0; i < 30; i++) {
+          const p = document.createElement('div');
+          p.className = 'particle';
+          const size = 4 + Math.random() * 16;
+          p.style.width = size + 'px';
+          p.style.height = size + 'px';
+          p.style.left = Math.random() * 100 + '%';
+          p.style.top = Math.random() * 100 + '%';
+          p.style.animationDuration = 14 + Math.random() * 28 + 's';
+          p.style.animationDelay = Math.random() * 18 + 's';
+          p.style.background = `radial-gradient(circle, #ff6b9d${Math.floor(40+Math.random()*40)} , #c084fc${Math.floor(20+Math.random()*30)})`;
+          p.style.boxShadow = `0 0 ${size+8}px #ff3b7a60`;
+          container.appendChild(p);
+        }
+      })();
+
+      const hoursSpan = document.getElementById('hours');
+      const minutesSpan = document.getElementById('minutes');
+      const secondsSpan = document.getElementById('seconds');
+      const lastTenBadge = document.getElementById('lastTenBadge');
+      const countdownSection = document.getElementById('countdownSection');
+      const surprisePopup = document.getElementById('surprisePopup');
+      const closePopupBtn = document.getElementById('closePopup');
+      const birthdaySong = document.getElementById('birthdaySong');
+      const countdownAudio = document.getElementById('countdownAudio');
+      const audioCountDisplay = document.getElementById('audioCountDisplay');
+
+      let targetDate = null;
+      let surpriseShown = false;
+      let songStarted = false;
+      let currentDate = new Date();
+      let todayDate = currentDate.getDate();
+      let todayMonth = currentDate.getMonth();
+      let todayYear = currentDate.getFullYear();
+      let lastSecondValue = -1;
+
+      function renderFullCalendar(date) {
+        const year = date.getFullYear();
+        const month = date.getMonth();
+        const firstDay = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const daysInPrevMonth = new Date(year, month, 0).getDate();
+
+        const grid = document.getElementById('calendarGrid');
+        if (!grid) return;
+
+        const monthNames = ['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+        document.getElementById('monthYearLabel').textContent = `${monthNames[month]} ${year}`;
+        document.getElementById('todayBadge').textContent = `🎯 ${todayDate} ${monthNames[todayMonth].slice(0,3)}`;
+
+        let html = '';
+        const dayNames = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
+        for (let d of dayNames) {
+          html += `<div class="cal-day-name">${d}</div>`;
+        }
+
+        for (let i = 0; i < firstDay; i++) {
+          const prevDate = daysInPrevMonth - firstDay + i + 1;
+          html += `<div class="cal-day other-month">${prevDate}</div>`;
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          let cls = 'cal-day';
+          const isToday = (d === todayDate && month === todayMonth && year === todayYear);
+          const isHeartDate = (d === 10);
+
+          if (isHeartDate) {
+            cls += ' heart-date';
+            if (isToday) {
+              cls += ' today-date';
+            }
+          } else if (isToday) {
+            cls += ' today-date';
+          }
+
+          const dayOfWeek = new Date(year, month, d).getDay();
+          if (dayOfWeek === 0 || dayOfWeek === 6) cls += ' weekend';
+
+          let content = d;
+          if (isHeartDate) {
+            content = `<span class="date-number">${d}</span>`;
+          }
+          html += `<div class="${cls}">${content}</div>`;
+        }
+
+        const totalCells = firstDay + daysInMonth;
+        const remaining = (7 - (totalCells % 7)) % 7;
+        for (let i = 1; i <= remaining; i++) {
+          html += `<div class="cal-day other-month">${i}</div>`;
+        }
+
+        grid.innerHTML = html;
+      }
+
+      function setTargetToMidnight() {
+        const now = new Date();
+        const midnight = new Date(now);
+        midnight.setHours(24, 0, 0, 0);
+        targetDate = midnight;
+        renderFullCalendar(now);
+        resetStyles();
+        updateCountdown();
+      }
+
+      function resetStyles() {
+        lastTenBadge.style.display = 'none';
+        countdownSection.style.borderColor = '#ff6b9d40';
+        countdownSection.style.boxShadow = 'none';
+        secondsSpan.style.color = '#ffd6e6';
+        secondsSpan.style.textShadow = '0 0 30px #ff4d7a, 0 0 70px #ff1a5e';
+        audioCountDisplay.style.display = 'none';
+        lastSecondValue = -1;
+      }
+
+      function playCountdownAudio(second) {
+        if (second >= 0 && second <= 10) {
+          audioCountDisplay.style.display = 'block';
+          audioCountDisplay.textContent = second;
+          
+          try {
+            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            oscillator.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            
+            oscillator.frequency.value = second === 0 ? 800 : 600;
+            oscillator.type = 'sine';
+            gainNode.gain.value = 0.3;
+            
+            oscillator.start();
+            setTimeout(() => {
+              oscillator.stop();
+            }, 150);
+          } catch(e) {
+            if (countdownAudio) {
+              countdownAudio.currentTime = 0;
+              countdownAudio.play().catch(() => {});
+            }
+          }
+        }
+      }
+
+      function updateCountdown() {
+        if (!targetDate) {
+          setTargetToMidnight();
+          return;
+        }
+        const now = new Date();
+        let diff = targetDate - now;
+        if (diff < 0) diff = 0;
+
+        const totalSeconds = Math.floor(diff / 1000);
+        const hours = Math.floor(totalSeconds / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        const pad = (n) => String(n).padStart(2, '0');
+        hoursSpan.textContent = pad(hours);
+        minutesSpan.textContent = pad(minutes);
+        secondsSpan.textContent = pad(seconds);
+
+        if (totalSeconds <= 10 && totalSeconds > 0) {
+          lastTenBadge.style.display = 'block';
+          secondsSpan.style.color = '#ffb0d0';
+          secondsSpan.style.textShadow = '0 0 40px #ff3b7a, 0 0 80px #ff1a5e';
+          countdownSection.style.borderColor = '#ff3b7a';
+          countdownSection.style.boxShadow = '0 0 40px #ff3b7a60';
+          
+          if (seconds !== lastSecondValue) {
+            lastSecondValue = seconds;
+            playCountdownAudio(seconds);
+          }
+        } else {
+          lastTenBadge.style.display = 'none';
+          secondsSpan.style.color = '#ffd6e6';
+          secondsSpan.style.textShadow = '0 0 30px #ff4d7a, 0 0 70px #ff1a5e';
+          countdownSection.style.borderColor = '#ff6b9d40';
+          countdownSection.style.boxShadow = 'none';
+          audioCountDisplay.style.display = 'none';
+        }
+
+        if (totalSeconds === 0 && !surpriseShown) {
+          surpriseShown = true;
+          surprisePopup.style.display = 'flex';
+          playCountdownAudio(0);
+          if (!songStarted) {
+            songStarted = true;
+            birthdaySong.play().catch(e => console.log('Autoplay blocked'));
+          }
+        }
+      }
+
+      function checkDateChange() {
+        const now = new Date();
+        if (now.getDate() !== todayDate || now.getMonth() !== todayMonth || now.getFullYear() !== todayYear) {
+          todayDate = now.getDate();
+          todayMonth = now.getMonth();
+          todayYear = now.getFullYear();
+          renderFullCalendar(now);
+          if (targetDate && targetDate < now) {
+            setTargetToMidnight();
+          }
+        }
+      }
+
+      function init() {
+        const now = new Date();
+        todayDate = now.getDate();
+        todayMonth = now.getMonth();
+        todayYear = now.getFullYear();
+        renderFullCalendar(now);
+        setTargetToMidnight();
+        setInterval(updateCountdown, 1000);
+        setInterval(checkDateChange, 10000);
+      }
+
+      closePopupBtn.addEventListener('click', function() {
+        surprisePopup.style.display = 'none';
+        birthdaySong.pause();
+        birthdaySong.currentTime = 0;
+        songStarted = false;
+      });
+
+      surprisePopup.addEventListener('click', function(e) {
+        if (e.target === surprisePopup) {
+          surprisePopup.style.display = 'none';
+          birthdaySong.pause();
+          birthdaySong.currentTime = 0;
+          songStarted = false;
+        }
+      });
+
+      window.addEventListener('load', function() {
+        init();
+        console.log('💖 Happy Birthday Princess! 💖');
+        console.log('📅 Today:', new Date().toDateString());
+        console.log('❤️ 10th is highlighted as a heart!');
+        console.log('🔊 Countdown audio will play from 10 to 0');
+        console.log('🖼️ Page 2 has background image support');
+        console.log('💕 Pure heart-shaped message box added!');
+        console.log('⏰ Countdown automatically set to midnight!');
+      });
+
+    })();
+  </script>
+</body>
+</html>
